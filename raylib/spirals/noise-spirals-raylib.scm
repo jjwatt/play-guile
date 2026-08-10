@@ -3,7 +3,6 @@
 (use-modules (srfi srfi-1))
 (use-modules (srfi srfi-16))
 (use-modules (srfi srfi-11))
-(use-modules (ice-9 receive))
 
 (define screen-width 1280)
 (define screen-height 720)
