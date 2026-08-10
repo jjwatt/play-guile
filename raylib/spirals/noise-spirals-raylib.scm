@@ -258,9 +258,9 @@
 (define (rgba->color r g b a)
   "Converts normalized floats to a Raylib Color."
   (make-Color (inexact->exact (round (* r 255)))
-		       (inexact->exact (round (* g 255)))
-		       (inexact->exact (round (* b 255)))
-		       (inexact->exact (round (* a 255)))))
+	      (inexact->exact (round (* g 255)))
+	      (inexact->exact (round (* b 255)))
+	      (inexact->exact (round (* a 255)))))
 
 (define raylib-config
   (list #:draw-line          raylib-draw-line
