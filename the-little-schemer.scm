@@ -108,3 +108,7 @@
     ((n 0) n)
     ((n m) (sub1 (o- n (sub1 m))))))
 
+(define addtup
+  (match-lambda
+    (() 0)
+    ((head . tail) (o+ head (addtup tail)))))
