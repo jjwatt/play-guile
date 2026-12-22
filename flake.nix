@@ -2,10 +2,10 @@
   description = "A multiplatform Guile 3.0 and raylib environment";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-    nixgl.url = "github:nix-community/nixGL";
     raylib-guile.url = "github:jjwatt/raylib-guile";
+    nixpkgs.follows = "raylib-guile/nixpkgs";
+    flake-utils.follows = "raylib-guile/flake-utils";
+    nixgl.follows = "raylib-guile/nixgl";
   };
 
   outputs =
@@ -16,7 +16,11 @@
       nixgl,
       raylib-guile,
     }:
-    flake-utils.lib.eachDefaultSystem (
+    flake-utils.lib.eachSystem [
+      "aarch64-darwin"
+      "x86_64-linux"
+      "aarch64-linux"
+    ] (
       system:
       let
         overlays = [ raylib-guile.overlays.default ]
